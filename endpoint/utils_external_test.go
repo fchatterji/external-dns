@@ -151,6 +151,14 @@ func TestEndpointsForHostsAndTargets(t *testing.T) {
 				endpoint.NewEndpoint("z.example.com", endpoint.RecordTypeA, "192.168.1.1"),
 			},
 		},
+		{
+			name:      "hostname with label exceeding 63 characters is skipped",
+			hostnames: []string{"this-label-is-way-too-long-and-exceeds-the-sixty-three-character-limit.example.com", "example.com"},
+			targets:   []string{"192.168.1.1"},
+			expected: []*endpoint.Endpoint{
+				endpoint.NewEndpoint("example.com", endpoint.RecordTypeA, "192.168.1.1"),
+			},
+		},
 	}
 
 	for _, tc := range tests {
